@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "98b0ffb308571085b41a8526bb20f610157d9b1e90e6b0807a44c1ffc6273e0d",
-      "source": {
-        "revision": "c2bd17c48a1469230c752718401c04a337ff2de0",
-        "path": "README.md",
-        "sha256": "8511e004d76c7b7ca63bb541fc2a2376e44eb6a3a5f7ac75781374170275cd9e",
-        "authors": [
-          "Dave Goel"
-        ],
-        "locator": "Section 8, page 28, Conjecture 8.3, Susceptibility in arbitrarily weak fields",
-        "prior_credit": "Hofmann gave the effective theory for cubic magnets. Goel obtained a restricted field estimate and posed the uniform conjecture. Zhang treats the zero field magnetization for the nearest neighbor simple cubic model."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $d\\ge3$, a spin $S\\in\\{1/2,1,3/2,\\ldots\\}$ and a finite range ferromagnetic coupling $J$ as specified below on $\\mathbb Z^d$. In the quantum Heisenberg ferromagnet, let $\\chi(\\beta,h)=\\partial_h^2 p(\\beta,h)$ be the longitudinal susceptibility at inverse temperature $\\beta$ and field $h>0$. Put $D=\\frac S2\\sum_v J(v)vv^{\\mathsf T}$ and $L(\\beta,h)=\\frac{\\beta^{1-d/2}}{(4\\pi)^{d/2}\\sqrt{\\det D}}\\sum_{n=1}^{\\infty}\\frac{e^{-n\\beta h}}{n^{(d-2)/2}}$. For every $\\varepsilon>0$ there exists $B>0$ such that whenever $\\beta\\ge B$ and $h>0$, one has $|\\chi(\\beta,h)-L(\\beta,h)|\\le\\varepsilon L(\\beta,h)$.",
@@ -35,7 +23,43 @@
           "title": "量子海森堡铁磁体在任意弱磁场下的低温磁化率",
           "value": "该猜想将判定，当磁场比温度的任意幂都更快趋于零时，自旋波理论能否仍给出磁响应的主项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero coupling fails generation. A lattice generated only by doubled coordinate steps misses a unit vector. A field decaying exponentially in inverse temperature is included. The value zero is excluded. For spin one half the two opposite spins have diagonal interaction entry negative one quarter and exchange entry one half before the bond sign.",
+        "correspondence": {
+          "conclusion": "Expand the exponential by its absolutely convergent matrix power series. In finite dimension the trace commutes with the series. The real entries give the same trace on complexification. Its value is positive. Divide the logarithm by inverse temperature and volume. The thermodynamic limit and both derivatives on the positive half line are requested explicitly as witnesses. Their existence is already given in Section 1 and Theorem 1.3.",
+          "correspondence": "The volume limit fixes p uniquely on the positive half line, where both derivatives are local and unique. The values chosen outside that interval cannot change the claim. Conversely the pressure and its first derivative may be extended arbitrarily off the interval. The second derivative is then the required witness. Positive definiteness of D follows from the spanning condition. The series starts at one and is positive and convergent by geometric comparison. Division by the leading term gives exactly uniform relative error in both directions.",
+          "definitions": "Translate the cube by N in every coordinate. In the magnetic basis with labels from zero to l the third component is the label minus half of l. The upward coefficient is the square root of the product of the distance to the top with one plus the label. The lowering matrix is its transpose. The scalar product is the diagonal third component product plus half the sum of the two opposite exchanges, with unchanged spectators.",
+          "hypotheses": "Displacements are integer differences without wrapping. Both orders of each bond enter, divided by two. Self terms vanish by the zero coupling at the origin. The field term is diagonal. ferroGenerator equals the negative of the Hamiltonian plus the field times total third spin, with no factor of inverse temperature yet.",
+          "reviewer": "site-review-2W8iFs9pfpGVoOhsb6UoSj2vJcn4ZsLFzToN0Dj5k18",
+          "scope": "Conjecture 8.3 only. The following three dimensional regimes describe the same leading expression near zero. No claim about a fixed temperature zero field coefficient, a second correction or infinite range interactions.",
+          "source_statement": "The positive integer l is twice the spin. A is exactly the finite support of J. The integer coefficient condition says that this support generates the entire lattice. The field is allowed to depend on inverse temperature without any cutoff."
+        },
+        "dependencies": "Mathlib supplies finite matrices, determinants, derivatives, infinite sums, the exponential, logarithm and real powers. Each observable is defined from the coupling and finite spin matrices.",
+        "domains": "The inverse temperature, field and spin are positive. The limit over natural N is unaffected by the initial one site box. All internal spin basis sets are finite. No existence of the desired asymptotic enters the hypotheses.",
+        "evidence": {
+          "audit_sha256": "fb78f47005d60c5f822c6a948e3c79db4c00aea355294bae59cb88b90126343e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a6c58aa5565b9c7d497c91090ee7884bf1790ccf503d2bc87315a22d4f50d0f"
+        },
+        "nonvacuity": "Unit strength on all positive and negative coordinate vectors with zero elsewhere works in every allowed dimension. Its stiffness matrix is the spin times the identity. In dimension three its polylogarithm has order one half.",
+        "preparer": "site-publication-c2bd17c48a1469230c752718401c04a337ff2de0",
+        "reviewer": "site-review-2W8iFs9pfpGVoOhsb6UoSj2vJcn4ZsLFzToN0Dj5k18",
+        "source_sha256": "8511e004d76c7b7ca63bb541fc2a2376e44eb6a3a5f7ac75781374170275cd9e",
+        "target_digest": "98b0ffb308571085b41a8526bb20f610157d9b1e90e6b0807a44c1ffc6273e0d"
+      },
+      "source": {
+        "authors": [
+          "Dave Goel"
+        ],
+        "locator": "Section 8, page 28, Conjecture 8.3, Susceptibility in arbitrarily weak fields",
+        "path": "README.md",
+        "prior_credit": "Hofmann gave the effective theory for cubic magnets. Goel obtained a restricted field estimate and posed the uniform conjecture. Zhang treats the zero field magnetization for the nearest neighbor simple cubic model.",
+        "revision": "c2bd17c48a1469230c752718401c04a337ff2de0",
+        "sha256": "8511e004d76c7b7ca63bb541fc2a2376e44eb6a3a5f7ac75781374170275cd9e"
+      },
+      "state": "ready",
+      "target_digest": "98b0ffb308571085b41a8526bb20f610157d9b1e90e6b0807a44c1ffc6273e0d"
     }
   }
 }
